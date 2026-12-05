@@ -10,7 +10,7 @@
     </parent>
     <artifactId>invoice-assistant-monolith</artifactId>
     <properties>
-        <pipeline.config.path>${project.basedir}/../config/pipeline.yaml</pipeline.config.path>
+        <pipeline.config.path>${project.basedir}/../config/pipeline.tpl</pipeline.config.path>
         <pipeline.generatedSourcesArg>-Apipeline.generatedSourcesDir=${project.build.directory}/generated-sources/pipeline</pipeline.generatedSourcesArg>
         <pipeline.configArg>-Apipeline.config=${pipeline.config.path}</pipeline.configArg>
         <pipeline.moduleArg>-Apipeline.module=${project.artifactId}</pipeline.moduleArg>
@@ -97,7 +97,7 @@
     <build>
         <resources>
             <resource><directory>src/main/resources</directory></resource>
-            <resource><directory>../config</directory><includes><include>pipeline.yaml</include><include>openrouter.yaml</include></includes><targetPath>invoice-config</targetPath></resource>
+            <resource><directory>../config</directory><includes><include>pipeline.tpl</include><include>openrouter.yaml</include></includes><targetPath>invoice-config</targetPath></resource>
         </resources>
         <plugins>
             <plugin>
