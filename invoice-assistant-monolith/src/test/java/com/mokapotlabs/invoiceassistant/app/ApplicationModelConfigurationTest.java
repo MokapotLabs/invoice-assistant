@@ -85,10 +85,13 @@ class ApplicationModelConfigurationTest {
                 () -> ApplicationDataInitializer.configureAiModels(pipeline, Optional.of("fixture-key")));
     }
 
+    @SuppressWarnings("unchecked")
     private static Map<String, Object> pipeline() throws Exception {
-        try (var input = ApplicationDataInitializer.class.getResourceAsStream("/invoice-config/pipeline.yaml")) {
+        try (var input = ApplicationDataInitializer.class.getResourceAsStream("/invoice-config/pipeline.tpl")) {
             assertNotNull(input);
-            return new Yaml(new SafeConstructor(new LoaderOptions())).load(input);
+            return (Map<String, Object>)
+                    new org.pipelineframework.config.pipeline.PipelineYamlDocumentLoader()
+                            .load(input, "/invoice-config/pipeline.tpl");
         }
     }
 

@@ -1,0 +1,10 @@
+layout: monolith
+validation: auto
+defaults:
+  runtime: invoice-assistant-monolith
+  module: invoice-assistant-monolith
+  synthetic:
+    module: invoice-assistant-monolith
+modules:
+  invoice-assistant-monolith:
+    runtime: invoice-assistant-monolith
