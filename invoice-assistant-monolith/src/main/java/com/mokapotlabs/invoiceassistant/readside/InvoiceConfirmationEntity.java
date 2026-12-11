@@ -1,70 +1,55 @@
 package com.mokapotlabs.invoiceassistant.readside;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Index;
-import jakarta.persistence.Lob;
-import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
+import org.pipelineframework.persistence.annotation.SnapshotColumn;
+import org.pipelineframework.persistence.annotation.SnapshotId;
+import org.pipelineframework.persistence.annotation.SnapshotTable;
 
 /** Query-shaped audit representation of one completed human confirmation. */
-@Entity
-@Table(
-        name = "invoice_confirmation",
-        indexes = @Index(name = "idx_invoice_confirmation_document", columnList = "documentId,confirmedAt"))
+@SnapshotTable("invoice_confirmation")
 public class InvoiceConfirmationEntity {
-    @Id
+    @SnapshotId
     public UUID reviewId;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public UUID documentId;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public Instant confirmedAt;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String recommendedPropertyId;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String confirmedPropertyId;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String propertyStreetNumber;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String canonicalFilename;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String recommendedSupplier;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String confirmedSupplier;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public boolean supplierCorrected;
 
-    @Lob
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String recommendedNote;
 
-    @Lob
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String confirmedNote;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public boolean noteCorrected;
 
-    @Column
     public String emailRecipient;
-
-    @Lob
-    @Column
     public String emailSubject;
-
-    @Lob
-    @Column
     public String emailBody;
 
     public InvoiceConfirmationEntity() {}

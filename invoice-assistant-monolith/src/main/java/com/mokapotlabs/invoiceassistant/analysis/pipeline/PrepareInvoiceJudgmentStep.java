@@ -1,6 +1,6 @@
 package com.mokapotlabs.invoiceassistant.analysis.pipeline;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.mokapotlabs.invoiceassistant.domain.*;
 import io.quarkus.arc.Unremovable;
 import io.smallrye.mutiny.Uni;

@@ -2,7 +2,7 @@ package com.mokapotlabs.invoiceassistant.web;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.mokapotlabs.assistantlocal.connection.AiConnectionResolver;
 import com.mokapotlabs.invoiceassistant.domain.VisionSupplierObservation;
 import com.sun.net.httpserver.HttpServer;
