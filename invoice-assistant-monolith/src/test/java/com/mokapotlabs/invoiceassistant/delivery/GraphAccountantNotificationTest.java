@@ -3,7 +3,7 @@ package com.mokapotlabs.invoiceassistant.delivery;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.mokapotlabs.invoiceassistant.domain.*;
 import com.mokapotlabs.invoiceassistant.graph.*;
 import com.mokapotlabs.invoiceassistant.settings.SettingsRepository;
