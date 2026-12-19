@@ -2,7 +2,7 @@
 
 A local, attended invoice assistant for property managers. Upload one PDF or a batch, extract invoice details with Ollama or OpenRouter, review the proposed property and email, and send the PDF to your accountant through a personal Outlook.com account.
 
-The application uses The Pipeline Framework BOM **26.11.2**. Its typed pipeline owns Queries, deferred confirmation, Commands, and the persisted audit trail. PDF upload and download use generated authenticated HTTP payload boundaries. Manual confirmation requests remain open for 30 days while the application stays running.
+The application uses The Pipeline Framework BOM **26.12.5** and Quarkus **4.0.1**. Its typed pipeline owns Queries, deferred confirmation, Commands, and the persisted audit trail. PDF upload and download use generated authenticated HTTP payload boundaries. Manual confirmation requests remain open for 30 days while the application stays running.
 
 Automatic approval is **off by default**: select **Approve if confident** beside the upload button for newly uploaded invoices. Missing facts, low-confidence decisions, ambiguous addresses, extraction warnings, or unavailable delivery settings require review.
 
