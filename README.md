@@ -2,7 +2,7 @@
 
 A local, attended invoice assistant for property managers. Upload one PDF or a batch, extract invoice details with Ollama or OpenRouter, review the proposed property and email, and send the PDF to your accountant through a personal Outlook.com account.
 
-The application uses The Pipeline Framework BOM **26.11.2**. Its typed pipeline owns Queries, deferred confirmation, Commands, and the persisted audit trail. PDF upload and download use generated authenticated HTTP payload boundaries. Manual confirmation requests remain open for 30 days while the application stays running.
+The application uses The Pipeline Framework BOM **26.12.5** and Quarkus **4.0.1**. Its typed pipeline owns Queries, deferred confirmation, Commands, and the persisted audit trail. PDF upload and download use generated authenticated HTTP payload boundaries. Manual confirmation requests remain open for 30 days while the application stays running.
 
 Automatic approval is **off by default**: select **Approve if confident** beside the upload button for newly uploaded invoices. Missing facts, low-confidence decisions, ambiguous addresses, extraction warnings, or unavailable delivery settings require review.
 
@@ -40,7 +40,7 @@ java --enable-native-access=ALL-UNNAMED \
 
 Open <http://127.0.0.1:8080/setup>. Configure property addresses, an accountant recipient, and the email templates. The starter recipient is intentionally empty. Open [Connect Outlook](http://127.0.0.1:8080/outlook) and complete Microsoft's device-code sign-in. After setup, use **Catalogue** for properties and filename settings, and **Recipient** for email delivery settings. No client secret is needed. The local session cookie is issued by the attended loopback UI. Data is stored under `~/.invoice-assistant`, separately from source. To customize or add properties, stop the application and edit `~/.invoice-assistant/config/settings.yaml`; identifiers must be unique. The form edits existing properties.
 
-Text extraction uses `qwen3.5:4b`, supplier image fallback uses `qwen3-vl:4b-instruct`, and the bounded supplier/property decision uses local `tev1`. Text and images use Ollama's [OpenAI-compatible endpoint](https://docs.ollama.com/api/openai-compatibility) at `http://localhost:11434/v1`; decisions use `/v1/systemone`, with the decision binding's base URL at `http://localhost:11434`. Local model bindings are declared in `config/pipeline.yaml`. All AI analysis stays local in this mode. Sending email and Microsoft authentication still require the internet; approved invoice PDFs are sent to Microsoft and the configured recipient.
+Text extraction uses `qwen3.5:4b`, supplier image fallback uses `qwen3-vl:4b-instruct`, and the bounded supplier/property decision uses local `tev1`. Text and images use Ollama's [OpenAI-compatible endpoint](https://docs.ollama.com/api/openai-compatibility) at `http://localhost:11434/v1`; decisions use `/v1/systemone`, with the decision binding's base URL at `http://localhost:11434`. Local model bindings are declared in `config/pipeline.tpl`. All AI analysis stays local in this mode. Sending email and Microsoft authentication still require the internet; approved invoice PDFs are sent to Microsoft and the configured recipient.
 
 ### OpenRouter (optional)
 

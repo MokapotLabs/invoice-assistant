@@ -61,11 +61,13 @@ public class ApplicationDataInitializer {
             System.setProperty(
                     "tpf.object.reference.hmac-key", Files.readString(keyFile).trim());
         }
-        try (var input = ApplicationDataInitializer.class.getResourceAsStream("/invoice-config/pipeline.yaml")) {
+        try (var input = ApplicationDataInitializer.class.getResourceAsStream("/invoice-config/pipeline.tpl")) {
             if (input == null) throw new IOException("Packaged invoice pipeline is unavailable.");
-            var yaml = new org.yaml.snakeyaml.Yaml(
-                    new org.yaml.snakeyaml.constructor.SafeConstructor(new org.yaml.snakeyaml.LoaderOptions()));
-            java.util.Map<String, Object> root = yaml.load(input);
+            @SuppressWarnings("unchecked")
+            java.util.Map<String, Object> root =
+                    (java.util.Map<String, Object>)
+                            new org.pipelineframework.config.pipeline.PipelineYamlDocumentLoader()
+                                    .load(input, "/invoice-config/pipeline.tpl");
             configureAiModels(root, Optional.ofNullable(System.getenv("OPENROUTER_API_KEY")));
             for (String boundary : java.util.List.of("publish", "sources")) {
                 @SuppressWarnings("unchecked")
