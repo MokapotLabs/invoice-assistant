@@ -1,38 +1,31 @@
 package com.mokapotlabs.invoiceassistant.readside;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Index;
-import jakarta.persistence.Lob;
-import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
+import org.pipelineframework.persistence.annotation.SnapshotColumn;
+import org.pipelineframework.persistence.annotation.SnapshotId;
+import org.pipelineframework.persistence.annotation.SnapshotTable;
 
 /** Typed business outcome of one notification command attempt. */
-@Entity
-@Table(
-        name = "invoice_notification_outcome",
-        indexes = {@Index(name = "idx_notification_outcome_review", columnList = "reviewId")})
+@SnapshotTable("invoice_notification_outcome")
 public class NotificationOutcomeEntity {
-    @Id
+    @SnapshotId
     public String effectId;
 
     public String logicalEffectId;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public UUID documentId;
 
     public UUID reviewId;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public Instant observedAt;
 
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String status;
 
-    @Lob
-    @Column(nullable = false)
+    @SnapshotColumn(nullable = false)
     public String message;
 
     public String externalReference;

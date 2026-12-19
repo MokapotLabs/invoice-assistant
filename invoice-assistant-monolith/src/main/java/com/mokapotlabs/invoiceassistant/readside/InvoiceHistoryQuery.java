@@ -1,18 +1,18 @@
 package com.mokapotlabs.invoiceassistant.readside;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.persistence.EntityManager;
 import java.util.Optional;
 import java.util.UUID;
+import javax.sql.DataSource;
 
-/** Direct JPA query over typed persisted invoice boundary representations. */
+/** Direct SQL query over typed persisted invoice boundary representations. */
 @ApplicationScoped
 public class InvoiceHistoryQuery {
-    private final EntityManager entityManager;
+    private final DataSource dataSource;
     private final InvoiceReviewQuery reviews;
 
-    public InvoiceHistoryQuery(EntityManager entityManager, InvoiceReviewQuery reviews) {
-        this.entityManager = entityManager;
+    public InvoiceHistoryQuery(DataSource dataSource, InvoiceReviewQuery reviews) {
+        this.dataSource = dataSource;
         this.reviews = reviews;
     }
 
@@ -24,19 +24,8 @@ public class InvoiceHistoryQuery {
         UUID reviewId = review.orElseThrow().reviewId;
         return new InvoiceHistory(
                 review,
-                Optional.ofNullable(entityManager.find(InvoiceConfirmationEntity.class, reviewId)),
-                entityManager
-                        .createQuery(
-                                "from NotificationOutcomeEntity where reviewId = :reviewId order by observedAt",
-                                NotificationOutcomeEntity.class)
-                        .setParameter("reviewId", reviewId)
-                        .getResultList(),
-                entityManager
-                        .createQuery(
-                                "from InvoiceDeliveryEntity where reviewId = :reviewId", InvoiceDeliveryEntity.class)
-                        .setParameter("reviewId", reviewId)
-                        .setMaxResults(1)
-                        .getResultStream()
-                        .findFirst());
+                ReadSideSqlSupport.findConfirmation(dataSource, reviewId),
+                ReadSideSqlSupport.notificationOutcomes(dataSource, reviewId),
+                ReadSideSqlSupport.findDeliveryByReview(dataSource, reviewId));
     }
 }

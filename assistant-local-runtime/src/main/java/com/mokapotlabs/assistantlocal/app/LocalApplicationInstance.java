@@ -1,6 +1,6 @@
 package com.mokapotlabs.assistantlocal.app;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.StartupEvent;
 import io.quarkus.runtime.annotations.RegisterForReflection;
@@ -122,7 +122,7 @@ public class LocalApplicationInstance {
                 "http://127.0.0.1:" + port + "/", ProcessHandle.current().pid(), Instant.now());
         try {
             objectMapper.writeValue(endpointPath.toFile(), endpoint);
-        } catch (IOException exception) {
+        } catch (RuntimeException exception) {
             return;
         }
         if (openBrowser) open(endpoint.url());
@@ -216,7 +216,7 @@ public class LocalApplicationInstance {
             return Files.exists(endpointPath)
                     ? Optional.of(objectMapper.readValue(endpointPath.toFile(), EndpointRecord.class))
                     : Optional.empty();
-        } catch (IOException exception) {
+        } catch (RuntimeException exception) {
             return Optional.empty();
         }
     }

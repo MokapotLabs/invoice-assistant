@@ -9,27 +9,27 @@ import com.mokapotlabs.invoiceassistant.storage.DeliveryState;
 import com.mokapotlabs.invoiceassistant.storage.InvoiceAnalysisStatus;
 import com.mokapotlabs.invoiceassistant.storage.InvoiceReviewState;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import javax.sql.DataSource;
 
 /** Assembles a disposable UI projection from directly queried typed boundary tables. */
 @ApplicationScoped
 public class InvoiceReadModelQuery {
-    private final EntityManager entityManager;
+    private final DataSource dataSource;
     private final InvoiceAdmissionQuery admissions;
     private final InvoiceReviewQuery reviews;
     private final InvoiceReviewPersistenceMapper reviewMapper;
 
     public InvoiceReadModelQuery(
-            EntityManager entityManager,
+            DataSource dataSource,
             InvoiceAdmissionQuery admissions,
             InvoiceReviewQuery reviews,
             InvoiceReviewPersistenceMapper reviewMapper) {
-        this.entityManager = entityManager;
+        this.dataSource = dataSource;
         this.admissions = admissions;
         this.reviews = reviews;
         this.reviewMapper = reviewMapper;
@@ -63,7 +63,7 @@ public class InvoiceReadModelQuery {
     }
 
     public Optional<InvoiceConfirmationEntity> confirmation(UUID reviewId) {
-        return Optional.ofNullable(entityManager.find(InvoiceConfirmationEntity.class, reviewId));
+        return ReadSideSqlSupport.findConfirmation(dataSource, reviewId);
     }
 
     private InvoiceReadModel withReview(InvoiceReadModel record, InvoiceReviewEntity entity) {
@@ -101,18 +101,8 @@ public class InvoiceReadModelQuery {
     }
 
     private DeliveryState delivery(UUID reviewId, DeliveryState fallback) {
-        List<NotificationOutcomeEntity> notification = entityManager
-                .createQuery(
-                        "from NotificationOutcomeEntity where reviewId = :reviewId order by observedAt",
-                        NotificationOutcomeEntity.class)
-                .setParameter("reviewId", reviewId)
-                .getResultList();
-        Optional<InvoiceDeliveryEntity> terminal = entityManager
-                .createQuery("from InvoiceDeliveryEntity where reviewId = :reviewId", InvoiceDeliveryEntity.class)
-                .setParameter("reviewId", reviewId)
-                .setMaxResults(1)
-                .getResultStream()
-                .findFirst();
+        List<NotificationOutcomeEntity> notification = ReadSideSqlSupport.notificationOutcomes(dataSource, reviewId);
+        Optional<InvoiceDeliveryEntity> terminal = ReadSideSqlSupport.findDeliveryByReview(dataSource, reviewId);
 
         DeliveryOperationState notificationState = notification.isEmpty()
                 ? terminal.map(entity -> terminalState(

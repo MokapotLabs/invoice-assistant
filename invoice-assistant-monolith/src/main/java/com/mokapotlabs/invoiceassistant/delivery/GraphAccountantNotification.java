@@ -1,6 +1,6 @@
 package com.mokapotlabs.invoiceassistant.delivery;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.mokapotlabs.invoiceassistant.app.NotifyAccountantResult;
 import com.mokapotlabs.invoiceassistant.domain.ConfirmedInvoice;
 import com.mokapotlabs.invoiceassistant.domain.InvoiceDocument;
